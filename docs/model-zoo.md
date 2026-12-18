@@ -1,12 +1,18 @@
 # Model zoo
 
+The [GSLM2 collection on Hugging Face](https://huggingface.co/collections/facebook/gslm2)
+includes the [paper](https://arxiv.org/abs/2611.01143), the SpidR 2.0 encoder,
+and four multi-stream GSLM2 models. The single-stream SLMs are available
+via the direct downloads below.
+
 ## SpidR 2.0 encoder
 
-The released encoder has approximately **90M parameters** and was trained on
-**LibriSpeech-960h, seed 0**.
+The [SpidR 2.0 encoder](https://huggingface.co/facebook/spidr-2.0) has
+approximately **90M parameters** and was trained on **LibriSpeech-960h**.
+The Hugging Face checkpoint contains only the model state.
 
-Download the [checkpoint](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/spidr-2.0/final.pt)
-and [configuration](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/spidr-2.0/config.json).
+You can also download the [checkpoint](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/spidr-2.0/final.pt)
+and [configuration](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/spidr-2.0/config.json) directly.
 Keep `config.json` beside `final.pt` when loading the encoder. Package details
 are provided in the [model card](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/spidr-2.0/README.md)
 and [manifest](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/spidr-2.0/manifest.json).
@@ -21,24 +27,39 @@ In the extraction config, set `checkpoint` to the downloaded `final.pt` and
 The spoken language models use units from the encoder above. **SLM** uses
 layer 7; **GSLM2** uses six aligned streams from layers 5–10, in that order.
 
-| Model | Training data | Nominal size | Actual parameters | Downloads |
-|---|---|---|---:|---|
-| SLM | Libri-Light 600h | 125M | 87,026,688 | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-600h_125m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-600h_125m/config.yaml) |
-| SLM | Libri-Light 6K h | 350M | 304,939,008 | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-6kh_350m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-6kh_350m/config.yaml) |
-| SLM | Libri-Light 60K h | 1B | 1,213,857,792 | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-60kh_1b/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-60kh_1b/config.yaml) |
-| GSLM2 | Libri-Light 600h | 125M | 96,309,504 | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-600h_125m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-600h_125m/config.yaml) |
-| GSLM2 | Libri-Light 6K h | 350M | 315,472,128 | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-6kh_350m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-6kh_350m/config.yaml) |
-| GSLM2 | Libri-Light 60K h | 1B | 1,229,392,128 | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-60kh_1b/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-60kh_1b/config.yaml) |
-| GSLM2 | Conversational Speech 6M h | 7B | 6,480,210,176 | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_cs-6mh_7b/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_cs-6mh_7b/config.yaml) |
+| Model | Training data | Paper scale | Actual parameters | Hugging Face | Direct downloads |
+|---|---|---|---:|---|---|
+| SLM | Libri-Light 600h | 90M | 87,026,688 | — | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-600h_125m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-600h_125m/config.yaml) |
+| SLM | Libri-Light 6K h | 300M | 304,939,008 | — | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-6kh_350m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-6kh_350m/config.yaml) |
+| SLM | Libri-Light 60K h | 1.2B | 1,213,857,792 | — | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-60kh_1b/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-slm_codes-l7_ll-60kh_1b/config.yaml) |
+| GSLM2 | Libri-Light 600h | 90M | 96,309,504 | [facebook/gslm2-90m](https://huggingface.co/facebook/gslm2-90m) | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-600h_125m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-600h_125m/config.yaml) |
+| GSLM2 | Libri-Light 6K h | 300M | 315,472,128 | [facebook/gslm2-300m](https://huggingface.co/facebook/gslm2-300m) | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-6kh_350m/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-6kh_350m/config.yaml) |
+| GSLM2 | Libri-Light 60K h | 1.2B | 1,229,392,128 | [facebook/gslm2-1.2b](https://huggingface.co/facebook/gslm2-1.2b) | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-60kh_1b/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_ll-60kh_1b/config.yaml) |
+| GSLM2 | Conversational speech 6M h | 6.5B | 6,480,210,176 | [facebook/gslm2-6.5b](https://huggingface.co/facebook/gslm2-6.5b) | [Weights](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_cs-6mh_7b/model.pt) · [Config](https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2/checkpoints/lm/spidr2-ms-slm_codes-l5-l6-l7-l8-l9-l10_cs-6mh_7b/config.yaml) |
 
-The size labels follow nominal OPT categories; actual parameter counts differ
-between SLM and GSLM2. Each released `model.pt` is the best retained checkpoint
+The paper scales **90M, 300M, 1.2B, and 6.5B** correspond to the OPT presets
+`125m`, `350m`, `1b`, and `7b`, respectively, in the config filenames and
+direct download paths. Each released `model.pt` is the best retained checkpoint
 according to validation `nll_loss`. Its training step and selection score are
 recorded in `manifest.json`.
 
 ### Download and verify
 
-Download all package files and verify their checksums:
+Use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli)
+to download a complete package. For example, to get GSLM2 300M:
+
+```bash
+MODEL=gslm2-300m
+MODEL_DIR="./checkpoints/$MODEL"
+hf download "facebook/$MODEL" --local-dir "$MODEL_DIR" &&
+  (cd "$MODEL_DIR" && sha256sum -c SHA256SUMS)
+```
+
+For the encoder, set `MODEL=spidr-2.0` instead. Use the `SHA256SUMS` from
+the same source as the files you download. The two sources package the
+encoder and metadata differently.
+
+For a direct download of GSLM2 300M, use the `350m` preset path:
 
 ```bash
 GSLM2_BASE_URL=https://dl.fbaipublicfiles.com/shared/devai/assets/gslm2
