@@ -92,9 +92,12 @@ For [generative evaluation](generative-evaluation.md), set
 `speech.model_config` to its matching `config.yaml`. Follow the guide to prepare
 prompts and calibrate generation temperature on the development split.
 
-Duration and unit-vocoder checkpoints are not included in this release. To
-train the models required for audio generation, follow
-[speech synthesis](synthesis.md).
+To train the models required for audio generation, follow the
+[speech synthesis guide](https://github.com/facebookresearch/gslm2/blob/main/docs/synthesis.md).
+[Duration predictor](https://huggingface.co/coml/gslm2-duration-predictor)
+and [unit vocoder](https://huggingface.co/coml/gslm2-vocoder) checkpoints trained
+with the code in this repository are available separately on Hugging Face.
+These checkpoints differ from those used in the paper but perform similarly.
 
 ## External baselines used in the paper
 

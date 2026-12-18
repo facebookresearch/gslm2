@@ -1,5 +1,12 @@
 # GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling
 
+<div align="center">
+
+[![GSLM2 paper on arXiv](https://img.shields.io/badge/arXiv-2611.01143-b31b1b)](https://arxiv.org/abs/2611.01143)
+[![GSLM2 collection on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-GSLM2-yellow)](https://huggingface.co/collections/facebook/gslm2)
+
+</div>
+
 This repository provides research code for [**GSLM2**](https://arxiv.org/abs/2611.01143), with training and
 evaluation pipelines for:
 
